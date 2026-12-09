@@ -79,8 +79,8 @@ const contactSchema = new mongoose.Schema(
 
 
         ContactOfDate: {
-            type: Date,
-            default: null,
+            type: [Date],
+            default: [],
         },
 
         dateUploaded: {

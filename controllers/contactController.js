@@ -103,12 +103,15 @@ export const markContactAsCalled = async (req, res) => {
         const contact = await Contact.findByIdAndUpdate(
             id,
             {
-                state: "Called",
-                ContactOfDate: new Date(),
+                $set: {
+                    state: "Called",
+                },
+                $push: {
+                    ContactOfDate: new Date(),
+                },
             },
             { new: true, runValidators: true }
         );
-
         if (!contact) {
             return res.status(404).json({
                 success: false,
