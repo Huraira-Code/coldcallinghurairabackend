@@ -46,7 +46,7 @@ const contactSchema = new mongoose.Schema(
             type: String,
             enum: [
                 "Pickup",
-                "Number Busy",
+                "Busy",
                 "Not Responding",
             ],
             default: null,
