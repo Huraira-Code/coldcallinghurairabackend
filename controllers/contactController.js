@@ -100,6 +100,7 @@ export const markContactAsCalled = async (req, res) => {
     try {
         const { id } = req.params;
         console.log(req.params)
+        
         const contact = await Contact.findByIdAndUpdate(
             id,
             {

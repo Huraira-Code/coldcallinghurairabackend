@@ -8,6 +8,7 @@ import campaignRoute from "./routes/campaignRoutes.js";
 import categoryRoute from "./routes/categoryRoutes.js";
 import contactRoute from "./routes/contactRoutes.js";
 import userRoute from "./routes/userRoutes.js";
+import dashboardRoute from "./routes/dashboardRoutes.js";
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.use("/api/campaign", campaignRoute);
 app.use("/api/category", categoryRoute);
 app.use("/api/contact", contactRoute);
 app.use("/api/user", userRoute);
+app.use("/api/dashboard", dashboardRoute);
 
 // Connect DB
 await connectDB();
