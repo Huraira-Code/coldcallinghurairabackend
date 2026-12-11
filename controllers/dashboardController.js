@@ -375,7 +375,9 @@ export const getPositionContacts = async (req, res) => {
         filter[position] = { $ne: null };
 
         const contacts = await Contact.find(filter)
-            .select("name website phone state response result categoryID campaignID followUpDate")
+            .select("name website phone state response result notes ContactOfDate categoryID campaignID followUpDate")
+            .populate("categoryID", "name")
+            .populate("campaignID", "name")
             .sort({ updatedAt: -1 });
 
         return res.status(200).json({
